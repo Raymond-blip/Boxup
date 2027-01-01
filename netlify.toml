@@ -1,0 +1,13 @@
+[build]
+  publish = "Boxup"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/send-contact"
+  to = "/.netlify/functions/send-contact"
+  status = 200
+
+[[redirects]]
+  from = "/send-application"
+  to = "/.netlify/functions/send-application"
+  status = 200

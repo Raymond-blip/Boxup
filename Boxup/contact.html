@@ -186,12 +186,6 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
     <script>
-    // Warn if not on the Node server
-    if (location.port !== '3000') {
-        document.getElementById('contact-alert').className = 'alert alert-warning mb-3';
-        document.getElementById('contact-alert').textContent = 'Please open this site at http://localhost:3000 for form submissions to work.';
-    }
-
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const btn = document.getElementById('contact-btn');
