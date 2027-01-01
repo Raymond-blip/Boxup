@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const nodemailer = require('nodemailer');
 const multer = require('multer');
 const path = require('path');
@@ -21,8 +21,8 @@ const upload = multer({
 const transporter = nodemailer.createTransport({
     service: 'gmail',
     auth: {
-        user: 'stacywills434@gmail.com',
-        pass: 'wwdxjkwgupolnbkz'
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS
     }
 });
 
@@ -41,8 +41,8 @@ app.post('/send-contact', async (req, res) => {
     }
 
     const mailOptions = {
-        from: '"Boxup Website" <stacywills434@gmail.com>',
-        to: 'stacywills434@gmail.com',
+        from: '"Boxup Website" <' + process.env.MAIL_USER + '',
+        to: process.env.MAIL_USER,
         replyTo: email,
         subject: `New Contact Message from ${name}`,
         html: `
@@ -85,8 +85,8 @@ app.post('/send-application', (req, res, next) => {
     }
 
     const mailOptions = {
-        from: '"Boxup Applications" <stacywills434@gmail.com>',
-        to: 'stacywills434@gmail.com',
+        from: '"Boxup Applications" <' + process.env.MAIL_USER + '',
+        to: process.env.MAIL_USER,
         replyTo: email,
         subject: `New Job Application — ${position} — ${fullname}`,
         html: `
